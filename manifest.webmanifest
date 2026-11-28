@@ -1,0 +1,25 @@
+{
+  "name": "Beatbox Pad",
+  "short_name": "Beatbox Pad",
+  "description": "Мини драм-пад и битбокс-лупер в стиле OP-1 для iPad",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ececec",
+  "theme_color": "#ececec",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

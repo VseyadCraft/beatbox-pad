@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Beatbox Pad" />
+  <meta name="theme-color" content="#ececec" />
+  <title>Beatbox Pad</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-window">
+    <header class="titlebar" aria-label="Заголовок окна">
+      <div class="traffic-lights" role="group" aria-label="Управление окном">
+        <button id="tl-close" class="tl tl-red" type="button" title="Очистить паттерн и остановить" aria-label="Сброс"></button>
+        <button id="tl-min" class="tl tl-yellow" type="button" title="Скрыть или показать панель ритма" aria-label="Компактный режим"></button>
+        <button id="tl-zoom" class="tl tl-green" type="button" title="На весь экран" aria-label="На весь экран"></button>
+      </div>
+
+      <div class="titlebar-title">Beatbox Pad</div>
+
+      <div class="titlebar-actions">
+        <canvas id="viz-canvas" class="viz-canvas" width="56" height="18" aria-hidden="true"></canvas>
+        <button id="btn-mute" class="tb-btn" type="button" title="Включить или выключить звук" aria-label="Звук">🔊</button>
+      </div>
+    </header>
+
+    <!-- Sleek OP-1 Control Strip + 16-step LED bar -->
+    <section id="control-strip" class="control-strip" aria-label="Управление ритмом">
+      <div class="strip-row">
+        <div id="kit-pills" class="kit-pills" role="tablist" aria-label="Набор звуков">
+          <button class="kit-pill is-active" data-kit="beatbox" type="button">Beatbox</button>
+          <button class="kit-pill" data-kit="lofi" type="button">Lo-Fi</button>
+          <button class="kit-pill" data-kit="808" type="button">808</button>
+          <button class="kit-pill" data-kit="8bit" type="button">8-Bit</button>
+        </div>
+
+        <div class="transport-group">
+          <button id="btn-play" class="tr-btn" type="button" title="Старт / Стоп лупа" aria-label="Старт или стоп">▶</button>
+          <button id="btn-rec" class="tr-btn tr-rec" type="button" title="Запись овердабом в луп" aria-label="Запись">● REC</button>
+          <button id="btn-undo" class="tr-btn" type="button" title="Отменить последний слой (двойное нажатие — очистить)" aria-label="Отменить слой">↺</button>
+          <button id="btn-beat" class="tr-btn tr-beat" type="button" title="Готовый бит-пресет" aria-label="Готовый ритм">✨ Beat</button>
+          <div class="bpm-box" aria-label="Темп BPM">
+            <button id="btn-bpm-down" class="bpm-step" type="button" aria-label="Медленнее">−</button>
+            <span id="bpm-val" class="bpm-val">105</span>
+            <button id="btn-bpm-up" class="bpm-step" type="button" aria-label="Быстрее">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="step-leds" class="step-leds" aria-hidden="true"></div>
+    </section>
+
+    <!-- 12 Multi-Touch Tactile Pads -->
+    <main class="pad-stage">
+      <div id="pad-grid" class="pad-grid" role="group" aria-label="Драм-пады"></div>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

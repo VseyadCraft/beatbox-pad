@@ -1,0 +1,506 @@
+:root {
+  --chrome-top: #f4f4f2;
+  --chrome-bottom: #e3e3e0;
+  --chassis-bg: #ebeae6;
+  --chassis-border: rgba(0, 0, 0, 0.12);
+  --text-main: #232325;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--chassis-bg);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.app-window {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--chassis-bg);
+}
+
+/* ===== Crisp 3-Column macOS Titlebar ===== */
+.titlebar {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 6px;
+  flex: 0 0 auto;
+  height: calc(34px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 10px 0;
+  background: linear-gradient(180deg, var(--chrome-top) 0%, #e7e7e4 100%);
+  border-bottom: 1px solid var(--chassis-border);
+  z-index: 5;
+}
+
+.traffic-lights {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 7px;
+  padding-left: 2px;
+}
+
+.tl {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0.5px solid rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+
+.tl:active {
+  transform: scale(0.9);
+  filter: brightness(0.88);
+}
+
+.tl-red { background: #ff5f57; }
+.tl-yellow { background: #febc2e; }
+.tl-green { background: #28c840; }
+
+.titlebar-title {
+  justify-self: center;
+  text-align: center;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #252527;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  pointer-events: none;
+}
+
+.titlebar-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 5px;
+}
+
+.viz-canvas {
+  display: block;
+  width: 56px;
+  height: 18px;
+  border-radius: 4px;
+  background: #1d1e22;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tb-btn.is-muted {
+  opacity: 0.45;
+}
+
+/* ===== OP-1 Control Strip ===== */
+.control-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 0 0 auto;
+  padding: 6px 10px 5px;
+  background: #f5f4f0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.app-window.is-compact .control-strip {
+  display: none;
+}
+
+.strip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.kit-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.075);
+}
+
+.kit-pill {
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5.5px;
+  background: transparent;
+  color: #4f4f53;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.kit-pill.is-active {
+  background: #ffffff;
+  color: #18181b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.transport-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tr-btn {
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 0.5px solid rgba(0, 0, 0, 0.18);
+  background: linear-gradient(180deg, #ffffff 0%, #efeee9 100%);
+  color: #242426;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tr-btn:active {
+  transform: scale(0.95);
+}
+
+.tr-btn.is-playing {
+  background: linear-gradient(180deg, #2cc990 0%, #16a373 100%);
+  border-color: rgba(12, 110, 75, 0.6);
+  color: #ffffff;
+}
+
+.tr-rec {
+  color: #d62828;
+}
+
+.tr-rec.is-recording {
+  background: linear-gradient(180deg, #ff4747 0%, #d91e1e 100%);
+  border-color: rgba(145, 10, 10, 0.65);
+  color: #ffffff;
+  animation: recPulse 0.9s infinite ease-in-out;
+}
+
+@keyframes recPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.15); }
+}
+
+.bpm-box {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  border-radius: 6px;
+  border: 0.5px solid rgba(0, 0, 0, 0.18);
+  background: #1e1f23;
+  color: #f4f4f2;
+  overflow: hidden;
+}
+
+.bpm-step {
+  width: 19px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b4b6be;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bpm-step:active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.bpm-val {
+  min-width: 26px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 16-step micro LED bar */
+.step-leds {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 3px;
+  width: 100%;
+}
+
+.step-led {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.12);
+  transition: background 0.06s ease;
+}
+
+.step-led.is-beat {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.step-led.is-has-note {
+  background: rgba(255, 120, 60, 0.55);
+}
+
+.step-led.is-now {
+  background: #ff473a;
+  box-shadow: 0 0 6px rgba(255, 71, 58, 0.8);
+}
+
+/* ===== 12 Multi-Touch Tactile Drum Pads ===== */
+.pad-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 8px 10px max(9px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #e7e6e1 0%, #dcdad3 100%);
+}
+
+.pad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+}
+
+/* Switch to 3x4 grid when window is tall/narrow portrait */
+@media (max-aspect-ratio: 4/5) {
+  .pad-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+  }
+}
+
+.pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  background: linear-gradient(180deg, #ffffff 0%, #f1f0ec 100%);
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.12),
+    0 4px 10px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: #202022;
+  text-align: left;
+  cursor: pointer;
+  touch-action: none;
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.08s ease;
+  overflow: hidden;
+}
+
+.pad-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.pad-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pad-color, #ff5247);
+  opacity: 0.72;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
+}
+
+.pad-key {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.34);
+  letter-spacing: 0.02em;
+}
+
+.pad-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.pad-syllable {
+  font-size: clamp(13px, 2.3vw, 17px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1a1a1d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pad-name {
+  font-size: clamp(9.5px, 1.4vw, 11px);
+  font-weight: 500;
+  color: #6b6b70;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pad.is-hit {
+  transform: translateY(2px) scale(0.975);
+  background: var(--pad-color, #ff5247);
+  border-color: rgba(0, 0, 0, 0.24);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.12),
+    0 0 18px color-mix(in srgb, var(--pad-color, #ff5247) 60%, transparent);
+}
+
+.pad.is-hit .pad-led {
+  background: #ffffff;
+  opacity: 1;
+  transform: scale(1.25);
+  box-shadow: 0 0 8px #ffffff;
+}
+
+.pad.is-hit .pad-syllable,
+.pad.is-hit .pad-name,
+.pad.is-hit .pad-key {
+  color: #ffffff;
+}
+
+/* ===== Small Floating iPad Window Rules ===== */
+@media (max-width: 440px) {
+  .titlebar {
+    height: calc(30px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 7px 0;
+  }
+
+  .traffic-lights {
+    gap: 5px;
+  }
+
+  .tl {
+    width: 10px;
+    height: 10px;
+  }
+
+  .titlebar-title {
+    font-size: 12px;
+  }
+
+  .viz-canvas {
+    width: 38px;
+    height: 15px;
+  }
+
+  .tb-btn {
+    width: 20px;
+    height: 18px;
+  }
+
+  .control-strip {
+    padding: 5px 7px 4px;
+    gap: 4px;
+  }
+
+  .kit-pill {
+    height: 20px;
+    padding: 0 6px;
+    font-size: 10.5px;
+  }
+
+  .tr-btn {
+    height: 22px;
+    padding: 0 5.5px;
+    font-size: 10.5px;
+  }
+
+  .bpm-box {
+    height: 22px;
+  }
+
+  .pad-stage {
+    padding: 6px 7px max(6px, env(safe-area-inset-bottom));
+  }
+
+  .pad-grid {
+    gap: 5px;
+  }
+
+  .pad {
+    padding: 6px 7px;
+    border-radius: 8px;
+  }
+
+  .pad-key {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .traffic-lights {
+    gap: 4px;
+  }
+
+  .tl {
+    width: 9px;
+    height: 9px;
+  }
+
+  .titlebar-title {
+    font-size: 11.5px;
+  }
+
+  .viz-canvas {
+    width: 28px;
+  }
+
+  .pad-name {
+    display: none;
+  }
+}
